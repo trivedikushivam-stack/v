@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ladka phool lekar aaya</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(#24143d, #7a2f62);
+    font-family: Georgia, serif;
+    color: #ffe3ec;
+  }
+  svg {
+    width: 95%;
+    max-width: 700px;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+  }
+  #boy { transform: translate(300px, 252px) scale(0.27); }
+  #boy.go {
+    transform: translate(300px, 392px) scale(1);
+    transition: transform 5s cubic-bezier(.35,.1,.7,1);
+  }
+  .walking #body { animation: bob 0.6s ease-in-out infinite alternate; }
+  .walking #legL { animation: step 1.2s ease-in-out infinite; }
+  .walking #legR { animation: step 1.2s ease-in-out -0.6s infinite; }
+  @keyframes bob  { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+  @keyframes step { 0%, 50%, 100% { transform: translateY(0); } 25% { transform: translateY(-14px); } }
+  #bq { transform-origin: 0px -90px; transition: transform 0.9s ease-out; }
+  .give #bq { transform: scale(1.2) translateY(-4px); }
+  .fly { animation: flap 0.4s ease-in-out infinite alternate; }
+  @keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(0.4); } }
+  .heart { animation: fly 6s linear infinite; opacity: 0; }
+  @keyframes fly {
+    0%   { transform: translateY(0); opacity: 0; }
+    20%  { opacity: 0.8; }
+    100% { transform: translateY(-220px); opacity: 0; }
+  }
+  #msg { font-style: italic; font-size: 32px; opacity: 0; clip-path: inset(0 100% 0 0); }
+  .give ~ #msg { opacity: 1; clip-path: inset(0 0 0 0); transition: clip-path 2s steps(18), opacity 0.2s; }
+  button {
+    padding: 12px 32px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff6b9d, #c2255c);
+    color: #fff;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(255,107,157,0.6);
+    animation: glow 1.6s ease-in-out infinite alternate;
+  }
+  button:active { transform: scale(0.94); }
+  @keyframes glow {
+    to { box-shadow: 0 0 34px rgba(255,107,157,1); transform: scale(1.05); }
+  }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d2463"/><stop offset="0.6" stop-color="#d9558c"/><stop offset="1" stop-color="#ffc48c"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a2d63"/><stop offset="1" stop-color="#25142f"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3b58f"/><stop offset="1" stop-color="#8b4a6b"/>
+    </linearGradient>
+    <linearGradient id="shirt"><stop offset="0" stop-color="#d9d4f0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <radialGradient id="skin" cx="0.5" cy="0.4"><stop offset="0" stop-color="#ffd8b5"/><stop offset="1" stop-color="#e3a67c"/></radialGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#sky)"/>
+  <circle cx="300" cy="238" r="110" fill="#fff0c2" opacity="0.2"/>
+  <circle cx="300" cy="238" r="55" fill="#ffe29a"/>
+  <path d="M0 252 Q100 212 210 240 T410 236 T600 240 V256 H0Z" fill="#7b3b78"/>
+  <rect y="250" width="600" height="150" fill="url(#ground)"/>
+  <path d="M292 250 H308 L520 400 H80 Z" fill="url(#road)" opacity="0.85"/>
+  <g id="hearts"></g>
+  <g id="boy">
+    <ellipse rx="36" ry="7" fill="#000" opacity="0.3"/>
+    <g id="legL"><rect x="-25" y="-112" width="23" height="102" rx="11" fill="#2b4368"/>
+      <ellipse cx="-14" cy="-6" rx="18" ry="8" fill="#5a3825"/></g>
+    <g id="legR"><rect x="2" y="-112" width="23" height="102" rx="11" fill="#2b4368"/>
+      <ellipse cx="14" cy="-6" rx="18" ry="8" fill="#5a3825"/></g>
+    <g id="body">
+      <path d="M-38 -200 L-46 -165" stroke="#f3f0fa" stroke-width="18" stroke-linecap="round"/>
+      <path d="M38 -200 L46 -165" stroke="#f3f0fa" stroke-width="18" stroke-linecap="round"/>
+      <path d="M-46 -165 L-15 -108" stroke="#e8b48a" stroke-width="13" stroke-linecap="round"/>
+      <path d="M46 -165 L15 -108" stroke="#e8b48a" stroke-width="13" stroke-linecap="round"/>
+      <path d="M-38 -198 Q-40 -214 -20 -216 H20 Q40 -214 38 -198 L34 -108 H-34 Z" fill="url(#shirt)"/>
+      <rect x="-34" y="-114" width="68" height="8" fill="#3b2418"/>
+      <rect x="-9" y="-228" width="18" height="16" fill="#e0a878"/>
+      <path d="M-13 -216 L0 -197 L13 -216" fill="#fff" stroke="#cfc9e6"/>
+      <ellipse cx="-27" cy="-248" rx="4" ry="7" fill="#d99a72"/><ellipse cx="27" cy="-248" rx="4" ry="7" fill="#d99a72"/>
+      <circle cy="-248" r="27" fill="url(#skin)"/>
+      <path d="M-29 -250 Q-33 -283 0 -281 Q33 -283 29 -250 Q22 -268 5 -266 Q-14 -262 -22 -255 Q-26 -252 -29 -250Z" fill="#2b1d14"/>
+      <ellipse cx="-10" cy="-248" rx="4" ry="5" fill="#222"/><ellipse cx="10" cy="-248" rx="4" ry="5" fill="#222"/>
+      <circle cx="-9" cy="-250" r="1.5" fill="#fff"/><circle cx="11" cy="-250" r="1.5" fill="#fff"/>
+      <path d="M-15 -257 q5 -3 10 0 M5 -257 q5 -3 10 0" stroke="#2b1d14" stroke-width="2" fill="none"/>
+      <path d="M0 -245 q-3 8 2 8" stroke="#c98a62" stroke-width="1.5" fill="none"/>
+      <path d="M-9 -234 Q0 -226 9 -234" stroke="#7a2d2d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="-18" cy="-238" r="5" fill="#f08a80" opacity="0.45"/><circle cx="18" cy="-238" r="5" fill="#f08a80" opacity="0.45"/>
+      <g id="bq">
+        <path d="M-6 -92 L-50 -150 Q0 -128 50 -150 L6 -92Z" fill="#f4a6c0"/>
+        <path d="M-6 -92 L-22 -140 L0 -130 L22 -140 L6 -92Z" fill="#f9c4d6"/>
+        <g id="lilies"></g>
+        <path d="M0 -98 l-12 -6 v12Z M0 -98 l12 -6 v12Z" fill="#fff0f5"/>
+        <circle cx="-15" cy="-104" r="8" fill="#e8b48a"/><circle cx="15" cy="-104" r="8" fill="#e8b48a"/>
+        <g transform="translate(38 -186)"><g class="fly">
+          <path d="M0 0 C-4 -16 -20 -12 -12 0 C-18 10 -4 12 0 2 C4 12 18 10 12 0 C20 -12 4 -16 0 0Z" fill="#2f9bff"/>
+          <path d="M0 -6 V8" stroke="#0b2a55" stroke-width="2"/>
+        </g></g>
+      </g>
+    </g>
+  </g>
+</svg>
+<h2 id="msg">You deserve this ❤</h2>
+<button id="again">❤ Play again</button>
+<script>
+  const boy = document.getElementById("boy");
+  const svg = document.querySelector("svg");
+  function start() {
+    svg.classList.remove("give");
+    boy.classList.remove("go");
+    boy.getBoundingClientRect();
+    boy.classList.add("go", "walking");
+  }
+  boy.addEventListener("transitionend", function (e) {
+    if (e.target !== boy) return;
+    boy.classList.remove("walking");
+    svg.classList.add("give");
+  });
+  document.getElementById("again").addEventListener("click", start);
+  const spots = [[0,-157,1.1],[-24,-147,1],[24,-147,1],[-12,-132,.95],[12,-132,.95],
+                 [-42,-134,.8],[42,-134,.8],[0,-175,.9],[-22,-170,.85],[22,-170,.85]];
+  let lilies = "";
+  for (const [x, y, s] of spots) {
+    lilies += `<g transform="translate(${x} ${y}) scale(${s})">`;
+    for (let a = 0; a < 360; a += 60) {
+      lilies += `<g transform="rotate(${a})">
+        <path d="M0 0 Q-10 -10 0 -23 Q10 -10 0 0Z" fill="#fff4f8"/>
+        <path d="M0 0 Q-5 -8 0 -17 Q5 -8 0 0Z" fill="#f0528f"/></g>`;
+    }
+    lilies += `<circle cx="-4" cy="-8" r="2" fill="#d9480f"/><circle cx="5" cy="-6" r="2" fill="#d9480f"/></g>`;
+  }
+  document.getElementById("lilies").innerHTML = lilies;
+  for (let i = 0; i < 14; i++) {
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.setAttribute("transform", `translate(${20 + i * 43} ${300 + (i % 3) * 25}) scale(${0.6 + (i % 4) * 0.25})`);
+    g.innerHTML = `<path class="heart" style="animation-delay:-${(i * 2.3) % 6}s" fill="#ffb3c6" d="M0 4 C-12 -6 -4 -14 0 -6 C4 -14 12 -6 0 4Z"/>`;
+    document.getElementById("hearts").appendChild(g);
+  }
+  start();
+</script>
+</body>
+</html>
